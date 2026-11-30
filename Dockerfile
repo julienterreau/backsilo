@@ -1,9 +1,10 @@
-FROM nginx:alpine
+FROM node:alpine
 
-COPY index.html /usr/share/nginx/html/index.html
-COPY backsilo-logo.svg /usr/share/nginx/html/backsilo-logo.svg
-COPY backsilo-logos-pistes.svg /usr/share/nginx/html/backsilo-logos-pistes.svg
+WORKDIR /app
+
+COPY server.js .
+COPY index.html backsilo-logo.svg backsilo-logos-pistes.svg ./public/
 
 EXPOSE 80
 
-CMD ["nginx", "-g", "daemon off;"]
+CMD ["node", "server.js"]

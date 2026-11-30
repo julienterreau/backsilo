@@ -235,7 +235,7 @@ $("#copy").onclick=function(){copy(results[active])};
 $("#all").onclick=function(){copy(Object.keys(results).map(function(k){return "<!-- "+k.toUpperCase()+" -->\n"+results[k]}).join("\n\n"))};
 $("#extract").onclick=function(){
  var u=$("#sitemap").value.trim();if(!u){toast("Saisissez l'adresse de votre sitemap.");return}
- fetch(u).then(function(r){return r.text()}).then(function(x){
+ fetch("/api/sitemap?url="+encodeURIComponent(u)).then(function(r){return r.text()}).then(function(x){
   var m=(x.match(/<loc>([^<]+)<\/loc>/g)||[]).slice(0,50).map(function(s){return s.replace(/<\/?loc>/g,"")});
   if(!m.length)throw 0;$("#urls").value=m.join("\n");toast(m.length+" URLs extraites")
  }).catch(function(){toast("Import impossible depuis cette page. Collez vos URLs à la main.")});
