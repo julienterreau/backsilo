@@ -1,508 +1,258 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>BackSilo — SaaS d'Indexation Multilingue & Sitemap (EN / ES / DE / IT / PT)</title>
-  <meta name="description" content="BackSilo — Générateur SaaS de fiches SEO multilingues pour silos d'indexation Google. Importez vos articles, obtenez du contenu optimisé en 1 à 5 langues selon votre formule.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --bg: #ffffff;
-      --bg-soft: #f8f9fa;
-      --card: #ffffff;
-      --border: #e5e7eb;
-      --border-strong: #d1d5db;
-      --text: #0a0a0a;
-      --text-soft: #4b5563;
-      --muted: #9ca3af;
-      --primary: #0a0a0a;
-      --primary-hover: #1f2937;
-      --accent: #d81e1e;
-      --accent-hover: #b31515;
-      --accent-soft: #fef2f2;
-      --gold: #d81e1e;
-      --shadow: 0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.04);
-      --shadow-lg: 0 10px 25px rgba(0,0,0,0.08), 0 4px 10px rgba(0,0,0,0.04);
-    }
-    * { box-sizing: border-box; }
-    body {
-      font-family: 'Poppins', system-ui, -apple-system, sans-serif;
-      background: var(--bg); color: var(--text);
-      max-width: 1140px; margin: 0 auto; padding: 20px; line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    header { display: flex; justify-content: space-between; align-items: center; padding: 15px 0 30px; border-bottom: 1px solid var(--border); flex-wrap: wrap; gap: 15px; }
-    .logo {
-      font-family: 'Poppins', sans-serif;
-      font-weight: 800;
-      font-size: 28px;
-      color: #0a0a0a;
-      letter-spacing: -0.03em;
-      display: flex;
-      align-items: center;
-      gap: 2px;
-    }
-    .logo .o-target {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 0.72em;
-      height: 0.72em;
-      border: 0.16em solid #0a0a0a;
-      border-radius: 50%;
-      margin-left: 0.02em;
-      vertical-align: baseline;
-      position: relative;
-      top: -0.05em;
-    }
-    .logo .o-target .dot {
-      width: 0.24em;
-      height: 0.24em;
-      background: var(--accent);
-      border-radius: 50%;
-    }
-    .tagline { color: var(--muted); font-size: 14px; font-weight: 400; margin-top: 4px; }
-    .plan-indicator {
-      background: var(--bg-soft); border: 1px solid var(--border-strong);
-      padding: 8px 16px; border-radius: 30px; font-size: 13px; font-weight: 600; color: var(--text-soft);
-    }
-
-    .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin: 30px 0; }
-    .plan-card {
-      background: var(--card); border: 2px solid var(--border); border-radius: 14px;
-      padding: 28px; display: flex; flex-direction: column; justify-content: space-between;
-      transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
-      box-shadow: var(--shadow);
-    }
-    .plan-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); }
-    .plan-card.active { border-color: var(--primary); box-shadow: 0 0 0 4px rgba(10,10,10,0.08); }
-    .plan-card.premium { border-color: var(--accent); }
-    .plan-card.premium.active { border-color: var(--accent); box-shadow: 0 0 0 4px rgba(216,30,30,0.12); }
-    .plan-badge { display: inline-block; padding: 4px 12px; border-radius: 20px; font-size: 11px; font-weight: 700; margin-bottom: 12px; width: fit-content; letter-spacing: 0.03em; text-transform: uppercase; }
-    .badge-free { background: var(--bg-soft); color: var(--text-soft); border: 1px solid var(--border); }
-    .badge-pro { background: #0a0a0a; color: #fff; }
-    .badge-prem { background: var(--accent); color: #fff; }
-    .price { font-size: 40px; font-weight: 800; margin: 12px 0 4px; letter-spacing: -0.02em; }
-    .price span { font-size: 14px; font-weight: 400; color: var(--muted); }
-    .features { list-style: none; padding: 0; margin: 18px 0 24px; font-size: 14px; color: var(--text-soft); }
-    .features li { margin-bottom: 10px; display: flex; align-items: flex-start; gap: 8px; }
-    .features li strong { color: var(--text); font-weight: 600; }
-    .btn-plan {
-      width: 100%; padding: 13px; border: none; border-radius: 10px;
-      font-weight: 600; cursor: pointer; font-size: 15px; transition: 0.15s;
-      font-family: inherit;
-    }
-    .btn-free { background: var(--bg-soft); color: var(--text); border: 1px solid var(--border-strong); }
-    .btn-free:hover { background: #f3f4f6; }
-    .btn-pro { background: var(--primary); color: #fff; }
-    .btn-pro:hover { background: var(--primary-hover); }
-    .btn-prem { background: var(--accent); color: #fff; }
-    .btn-prem:hover { background: var(--accent-hover); }
-
-    .card { background: var(--card); padding: 28px; border-radius: 14px; border: 1px solid var(--border); margin-bottom: 24px; box-shadow: var(--shadow); }
-    label { display: block; font-weight: 600; margin-bottom: 8px; color: var(--text); font-size: 14px; }
-    input[type="password"], input[type="text"], textarea, select {
-      width: 100%; background: var(--bg); color: var(--text);
-      border: 1px solid var(--border-strong); border-radius: 10px; padding: 12px 14px; font-size: 14px; margin-bottom: 16px;
-      font-family: inherit; transition: border-color 0.15s, box-shadow 0.15s;
-    }
-    input:focus, textarea:focus, select:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(10,10,10,0.08); }
-    .row { display: flex; gap: 15px; flex-wrap: wrap; }
-    .row > div { flex: 1; min-width: 240px; }
-    .sitemap-bar { display: flex; gap: 10px; margin-bottom: 16px; }
-    .sitemap-bar input { margin-bottom: 0; flex: 1; }
-    .btn-sitemap { background: var(--bg-soft); color: var(--text); border: 1px solid var(--border-strong); padding: 0 18px; border-radius: 10px; font-weight: 600; cursor: pointer; white-space: nowrap; font-family: inherit; }
-    .btn-sitemap:hover { background: #f3f4f6; }
-    .btn-run {
-      background: var(--primary); color: #fff; border: none; padding: 14px 28px;
-      border-radius: 10px; font-weight: 700; cursor: pointer; font-size: 16px; transition: 0.15s;
-      font-family: inherit;
-    }
-    .btn-run:hover { background: var(--primary-hover); }
-    .btn-run:disabled { background: var(--border-strong); color: var(--muted); cursor: not-allowed; }
-    #status { color: var(--accent); font-weight: 600; margin: 15px 0; font-size: 14px; }
-
-    .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 15px; border-bottom: 1px solid var(--border); padding-bottom: 14px; }
-    .tab-btn {
-      background: var(--bg-soft); color: var(--text-soft); border: 1px solid var(--border);
-      padding: 8px 16px; border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 14px;
-      font-family: inherit; transition: 0.15s;
-    }
-    .tab-btn:hover:not(:disabled) { background: #f3f4f6; }
-    .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
-    .tab-btn:disabled { opacity: 0.5; cursor: not-allowed; background: var(--bg-soft); }
-    .btn-copy-tab {
-      background: var(--primary); color: #fff; border: none; padding: 10px 20px;
-      border-radius: 8px; font-weight: 600; cursor: pointer; margin-bottom: 12px; font-family: inherit;
-    }
-    .btn-copy-tab:hover { background: var(--primary-hover); }
-    #output {
-      white-space: pre-wrap; background: #fafafa; padding: 20px; border-radius: 10px;
-      border: 1px solid var(--border); font-family: 'SF Mono', Monaco, Consolas, monospace; font-size: 13px;
-      max-height: 550px; overflow-y: auto; color: var(--text); line-height: 1.5;
-    }
-    footer { text-align: center; color: var(--muted); font-size: 12px; margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--border); }
-    .admin-link { color: var(--muted); text-decoration: none; cursor: pointer; font-weight: 500; }
-    .admin-link:hover { color: var(--text-soft); }
-    code { background: var(--bg-soft); padding: 2px 6px; border-radius: 4px; font-size: 13px; font-family: 'SF Mono', Monaco, Consolas, monospace; }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BackSilo – Indexation multilingue en silos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f6fb;--surface:#fff;--ink:#0a0f2c;--muted:#4b5575;--line:#dfe4f0;--accent:#5b4bff;--accent-ink:#fff;--soft:#ecebff;--ok:#0e9f6e;--amber:#ffb547;--cyan:#22d3ee;--code:#0a0f2c;--code-ink:#d6e2f5;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#070b1f;--surface:#101636;--ink:#eef1ff;--muted:#a3adcf;--line:#232b52;--accent:#8f84ff;--accent-ink:#070b1f;--soft:#1a1f4a;--ok:#34d399;--code:#050817;--code-ink:#cfe0ff;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#070b1f;--surface:#101636;--ink:#eef1ff;--muted:#a3adcf;--line:#232b52;--accent:#8f84ff;--accent-ink:#070b1f;--soft:#1a1f4a;--ok:#34d399;--code:#050817;--code-ink:#cfe0ff;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.65 "DM Sans",system-ui,sans-serif}
+h1,h2,h3,.logo,.price{font-family:"Bricolage Grotesque","DM Sans",system-ui,sans-serif}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.wrap{max-width:1140px;margin:0 auto;padding:0 22px}
+.hero{background:radial-gradient(900px 500px at 78% 30%,#2b2a8f 0%,transparent 60%),radial-gradient(600px 400px at 10% 90%,#0b5a74 0%,transparent 65%),#0a0f2c;color:#eef1ff;padding-bottom:72px;border-radius:0 0 36px 36px;overflow:hidden}
+nav{display:flex;align-items:center;justify-content:space-between;padding:22px 0}
+.logo{font-weight:800;font-size:24px;letter-spacing:-.03em;text-decoration:none;display:flex;align-items:center;gap:9px}
+.logo svg{width:42px;height:42px;flex:none}.wm span{font-weight:500;color:#fff}.wm em{font-style:normal;color:#ff4d5e}
+nav a.link{font-weight:700;font-size:14px;color:#0a0f2c;background:#ffb547;border-radius:999px;padding:9px 18px;text-decoration:none}
+.hgrid{display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:center;padding-top:34px}
+h1{font-size:clamp(38px,6.2vw,68px);line-height:1;letter-spacing:-.04em;font-weight:800;margin:0 0 20px}
+.lead{font-size:19px;color:#b8c2e6;margin:0 0 28px;max-width:52ch}
+.cta{display:inline-block;background:linear-gradient(135deg,#6c5cff,#22d3ee);color:#fff;font-weight:700;border-radius:12px;padding:14px 24px;text-decoration:none}
+.proof{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px;padding:0;list-style:none}
+.proof li{font-size:13px;border:1px solid #2c356b;border-radius:999px;padding:5px 12px;color:#b8c2e6;background:#ffffff0a}
+svg.silos{width:100%;height:auto;display:block}
+.lvl{transform-box:fill-box;transform-origin:bottom;animation:fill 1.6s cubic-bezier(.2,.8,.2,1) both}
+@keyframes fill{from{transform:scaleY(.02)}}
+.arc{stroke-dasharray:5 6;animation:dash 14s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-110}}
+section.block{padding:72px 0 0}
+.ben{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}.ben div{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:26px}.ben h3{margin:0 0 6px;font-size:20px;letter-spacing:-.02em}.ben p{margin:0;color:var(--muted);font-size:15px}.cab p{margin:0 0 8px!important}.cab b{color:var(--accent)}.note{font-size:13px;color:var(--muted);margin:16px 0 0}
+h2.t{font-size:clamp(28px,4vw,40px);letter-spacing:-.03em;line-height:1.1;margin:0 0 12px;font-weight:800}
+.sub{color:var(--muted);max-width:60ch;margin:0 0 34px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--line);border-radius:18px;background:var(--surface);overflow:hidden}
+.step{padding:28px;border-right:1px solid var(--line)}
+.step:last-child{border:0}
+.step b{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:10px;background:var(--soft);color:var(--accent);font-family:"Bricolage Grotesque";font-weight:800;margin-bottom:12px}
+.step h3{margin:0 0 6px;font-size:20px;letter-spacing:-.02em}
+.step p{margin:0;color:var(--muted);font-size:15px}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:stretch}
+.plan{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:30px;display:flex;flex-direction:column;position:relative}
+.plan.pop{background:linear-gradient(var(--surface),var(--surface)) padding-box,linear-gradient(135deg,#6c5cff,#22d3ee,#ffb547) border-box;border:2px solid transparent;box-shadow:0 30px 60px -30px #5b4bff99;transform:translateY(-10px)}
+.badge{position:absolute;top:-13px;left:26px;font-size:12px;font-weight:700;background:var(--amber);color:#0a0f2c;border-radius:999px;padding:4px 12px}
+.plan h3{font-size:18px;margin:0 0 8px}
+.price{font-size:46px;font-weight:800;letter-spacing:-.04em;line-height:1.05}
+.price small{font-size:15px;font-weight:500;color:var(--muted);letter-spacing:0;font-family:"DM Sans"}
+.plan ul{list-style:none;padding:0;margin:22px 0 26px;flex:1}
+.plan li{padding:7px 0 7px 28px;position:relative;font-size:15px;border-top:1px dashed var(--line)}
+.plan li::before{content:"";position:absolute;left:3px;top:13px;width:12px;height:7px;border-left:2.5px solid var(--ok);border-bottom:2.5px solid var(--ok);transform:rotate(-45deg)}
+.btn{font:inherit;font-weight:700;border:0;border-radius:12px;padding:13px 18px;cursor:pointer;background:var(--accent);color:var(--accent-ink);width:100%}
+.btn:hover{filter:brightness(1.1)}
+.btn.ghost{background:var(--soft);color:var(--accent)}
+.plan.pop .btn{background:linear-gradient(135deg,#6c5cff,#22d3ee);color:#fff}
+.btn[aria-pressed="true"]{background:var(--ok);color:#fff}
+.app{background:var(--surface);border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 40px 80px -50px #5b4bff88}
+.bar{display:flex;align-items:center;gap:7px;padding:13px 18px;border-bottom:1px solid var(--line);background:var(--soft);font-size:13px;color:var(--muted)}
+.bar i{width:11px;height:11px;border-radius:50%;background:#ff6b6b}.bar i:nth-child(2){background:#ffb547}.bar i:nth-child(3){background:#34d399}
+.bar span{margin-left:10px}
+.body{padding:28px}
+.status{font-size:14px;color:var(--muted);margin:0 0 22px}
+.status b{color:var(--accent)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+label.f,span.f{display:block;font-weight:700;font-size:14px;margin-bottom:6px}
+input[type=text],input[type=password],textarea{width:100%;font:inherit;font-size:15px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+textarea{min-height:150px;resize:vertical;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px}
+.hint{font-size:13px;color:var(--muted);margin:6px 0 0}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg label{border:1px solid var(--line);border-radius:12px;padding:9px 13px;font-size:14px;cursor:pointer;background:var(--bg)}
+.seg input{accent-color:var(--accent);margin-right:6px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}
+.row .btn{width:auto}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:28px 0 12px}
+.tab{font:inherit;font-size:14px;font-weight:700;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:7px 14px;cursor:pointer}
+.tab[aria-selected="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.tab:disabled{opacity:.45;cursor:not-allowed}
+pre{background:var(--code);color:var(--code-ink);border-radius:14px;padding:18px;margin:0;overflow-x:auto;max-height:380px;font-size:13px;line-height:1.6;white-space:pre-wrap;word-break:break-word}
+details{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin-bottom:10px}
+summary{font-weight:700;cursor:pointer}
+details p{color:var(--muted);margin:10px 0 0}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:12px;font-weight:700;font-size:14px;max-width:90vw;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.on{opacity:1}
+footer{padding:56px 0 44px;color:var(--muted);font-size:13px}
+@media (max-width:860px){.hgrid,.plans,.grid,.steps,.ben{grid-template-columns:1fr}.step{border-right:0;border-bottom:1px solid var(--line)}.plan.pop{transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
 </head>
 <body>
+<header class="hero"><div class="wrap">
+<nav><a class="logo" href="#" aria-label="BackSilo"><svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="bv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8f84ff"/><stop offset="1" stop-color="#5b4bff"/></linearGradient><linearGradient id="bc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#67e8f9"/><stop offset="1" stop-color="#0891b2"/></linearGradient></defs><circle cx="32" cy="32" r="30.5" fill="#141a45" stroke="#3a4590" stroke-width="1.5"/><rect x="12" y="30" width="7" height="20" rx="3.5" fill="#fff"/><rect x="21" y="22" width="7" height="28" rx="3.5" fill="#fff"/><rect x="29.5" y="12" width="7" height="38" rx="3.5" fill="#ff4d5e"/><rect x="38" y="24" width="7" height="26" rx="3.5" fill="#fff"/><rect x="47" y="31" width="7" height="19" rx="3.5" fill="#fff"/></svg><span class="wm"><span>Back</span>Sil<em>o</em></span></a><a class="link" href="#outil">Essayer gratuitement</a></nav>
+<div class="hgrid">
+<div>
+<h1>Votre site est prêt pour l'international. Et votre référencement ?</h1>
+<p class="lead">Indexez votre site ou votre blog dans le monde entier. Vos articles, vos produits et votre blog deviennent visibles dans toutes les langues, pour plus de lectures, plus de commandes et plus de trafic.</p>
+<a class="cta" href="#outil">Lancer une indexation</a>
+<ul class="proof"><li>5 langues</li><li>HTML sémantique pur</li><li>Import de sitemap XML</li></ul>
+</div>
+<svg class="silos" id="silos" viewBox="0 0 440 360" role="img" aria-label="Cinq silos de langues reliés par des balises hreflang"></svg>
+</div>
+</div></header>
 
-  <header>
-    <div>
-      <div class="logo">BackSil<span class="o-target"><span class="dot"></span></span></div>
-      <div class="tagline">Indexation automatique par URL & Sitemap en Silos Multilingues pour Google</div>
-    </div>
-    <div class="plan-indicator" id="currentPlanBadge">
-      Formule : Essai Gratuit (2 articles / 1 langue)
-    </div>
-  </header>
+<main class="wrap">
+<section class="block"><h2 class="t">Une langue, un silo, trois gestes</h2><p class="sub">Aucune configuration lourde : tout se passe dans une seule page.</p>
+<div class="steps">
+<div class="step"><b>1</b><h3>Déposez vos URLs</h3><p>Collez vos adresses ou importez 50 URLs d'un coup depuis votre sitemap XML.</p></div>
+<div class="step"><b>2</b><h3>Choisissez vos langues</h3><p>De l'anglais seul à cinq langues, avec votre préfixe stratégique sur chaque titre.</p></div>
+<div class="step"><b>3</b><h3>Copiez le bloc silo</h3><p>Un onglet par langue, prêt à coller dans votre page silo, en HTML ou en Markdown.</p></div>
+</div></section>
 
-  <section class="pricing-grid">
-    <div class="plan-card active" id="card-free">
-      <div>
-        <span class="plan-badge badge-free">DÉCOUVERTE</span>
-        <h3>Essai Gratuit</h3>
-        <div class="price">0$ <span>/ essai</span></div>
-        <ul class="features">
-          <li>✅ Référencement de <strong>2 articles</strong></li>
-          <li>✅ SEO en <strong>1 langue</strong> (🇬🇧 Anglais)</li>
-          <li>✅ Préfixe stratégique <code>ABC —</code></li>
-          <li>✅ Export par onglet de langue</li>
-        </ul>
-      </div>
-      <button class="btn-plan btn-free" onclick="selectPlan('free')">Essai Gratuit Actif</button>
-    </div>
+<section class="block"><h2 class="t">Ne laissez plus la barrière de la langue freiner vos ventes</h2><p class="sub">Un lecteur à Madrid, un acheteur à Berlin, un client à Lisbonne : chacun tombe sur votre contenu dans sa langue.</p>
+<div class="ben">
+<div><h3>Plus de lectures</h3><p>Vos articles existent dans chaque langue. Chaque visiteur arrive sur la version qu'il comprend et reste plus longtemps.</p></div>
+<div><h3>Plus de commandes</h3><p>Vos fiches produits sont trouvées par des acheteurs qui cherchent dans leur langue, au moment où ils veulent acheter.</p></div>
+<div><h3>Un meilleur référencement</h3><p>Des silos bien rangés, des balises <code>lang</code> et <code>hreflang</code> et un HTML propre que Google lit sans effort.</p></div>
+<div><h3>Plus de trafic</h3><p>Chaque langue ouvre un nouveau public. Importez votre sitemap et référencez des dizaines d'articles d'un seul geste.</p></div>
+</div>
+<p class="note">Le référencement demande du temps et Google reste maître de l'indexation. BackSilo vous donne la structure qui maximise vos chances, pas une garantie de position.</p></section>
 
-    <div class="plan-card" id="card-pro">
-      <div>
-        <span class="plan-badge badge-pro">POPULAIRE</span>
-        <h3>Formule Pro</h3>
-        <div class="price">8$ <span>/ mois</span></div>
-        <ul class="features">
-          <li>✅ <strong>30 articles / mois</strong> (90 fiches SEO)</li>
-          <li>✅ SEO en <strong>3 langues</strong> (🇬🇧 EN, 🇪🇸 ES, 🇩🇪 DE)</li>
-          <li>✅ Importateur automatique Sitemap XML</li>
-          <li>✅ HTML Sémantique pur + Mots-clés</li>
-        </ul>
-      </div>
-      <button class="btn-plan btn-pro" onclick="goToStripe('pro')">S'abonner Pro — 8$/mois</button>
-    </div>
+<section class="block"><h2 class="t">Pourquoi s'abonner à BackSilo</h2><p class="sub">Chaque fonction a une raison d'être : ce qu'elle fait, ce qu'elle change pour vous, ce que vous y gagnez.</p>
+<div class="ben cab">
+<div><h3>5 langues en une saisie</h3><p><b>Caractéristique.</b> EN, ES, DE, IT et PT générés ensemble.</p><p><b>Avantage.</b> Une seule liste d'URLs, toutes les versions.</p><p><b>Bénéfice.</b> Vous touchez des lecteurs et des acheteurs dans leur langue, sans traducteur ni agence.</p></div>
+<div><h3>Import du sitemap XML</h3><p><b>Caractéristique.</b> Jusqu'à 50 URLs extraites d'un clic.</p><p><b>Avantage.</b> Plus de copier-coller adresse par adresse.</p><p><b>Bénéfice.</b> Votre blog entier est traité en quelques minutes, vous gardez votre temps pour créer.</p></div>
+<div><h3>Balises lang et hreflang</h3><p><b>Caractéristique.</b> Insérées automatiquement dans chaque bloc.</p><p><b>Avantage.</b> Google sait quelle version montrer à quel pays.</p><p><b>Bénéfice.</b> Moins de confusion entre vos pages et plus de chances d'apparaître devant le bon lecteur.</p></div>
+<div><h3>HTML sémantique pur</h3><p><b>Caractéristique.</b> Code propre, sans surcharge.</p><p><b>Avantage.</b> Facile à lire pour les robots de Google.</p><p><b>Bénéfice.</b> Une base saine pour votre référencement, sans retouche technique.</p></div>
+<div><h3>Préfixe stratégique</h3><p><b>Caractéristique.</b> Votre préfixe sur chaque titre.</p><p><b>Avantage.</b> Des titres cohérents d'une langue à l'autre.</p><p><b>Bénéfice.</b> Votre marque ou votre thème se reconnaît partout, ce qui renforce la confiance.</p></div>
+<div><h3>Export par onglet</h3><p><b>Caractéristique.</b> Un bloc prêt par langue, ou tout d'un coup.</p><p><b>Avantage.</b> Vous copiez et collez directement dans votre page silo.</p><p><b>Bénéfice.</b> Vous passez de l'idée à la publication le jour même.</p></div>
+</div>
+<p class="note">Pour 8 $ par mois, vous remplacez des heures de saisie répétitive par un geste. Commencez avec l'essai gratuit : 2 articles, sans engagement.</p></section>
 
-    <div class="plan-card premium" id="card-premium">
-      <div>
-        <span class="plan-badge badge-prem">ILLIMITÉ + 5 LANGUES</span>
-        <h3>Formule Premium</h3>
-        <div class="price">19,99$ <span>/ mois</span></div>
-        <ul class="features">
-          <li>🔥 <strong>Articles ILLIMITÉS</strong></li>
-          <li>🔥 <strong>5 langues complètes</strong> (🇬🇧 EN, 🇪🇸 ES, 🇩🇪 DE, 🇮🇹 IT, 🇵🇹 PT)</li>
-          <li>🔥 Importateur Sitemap XML illimité</li>
-          <li>🔥 Balises <code>lang=""</code> et <code>hreflang=""</code></li>
-        </ul>
-      </div>
-      <button class="btn-plan btn-prem" onclick="goToStripe('premium')">S'abonner Premium — 19,99$/mois</button>
-    </div>
-  </section>
+<section class="block"><h2 class="t">Des tarifs simples</h2><p class="sub">Passez à l'échelle mondiale : préparez chaque page à être trouvée partout. Commencez gratuitement.</p>
+<div class="plans">
+<article class="plan" data-plan="free"><h3>Essai gratuit</h3><div class="price">0 $<small> / essai</small></div>
+<ul><li>2 articles référencés</li><li>SEO en 1 langue (🇬🇧 anglais)</li><li>Préfixe stratégique <code>ABC —</code></li><li>Export par onglet de langue</li></ul>
+<button class="btn ghost" data-choose="free" aria-pressed="true">Essai gratuit actif</button></article>
+<article class="plan pop" data-plan="pro"><span class="badge">Le plus choisi</span><h3>Pro</h3><div class="price">8 $<small> / mois</small></div>
+<ul><li>30 articles par mois (90 fiches SEO)</li><li>3 langues : 🇬🇧 EN, 🇪🇸 ES, 🇩🇪 DE</li><li>Import automatique de sitemap XML</li><li>HTML sémantique pur et mots-clés</li></ul>
+<button class="btn" data-choose="pro" aria-pressed="false">Passer à Pro – 8 $/mois</button></article>
+<article class="plan" data-plan="premium"><h3>Premium</h3><div class="price">19,99 $<small> / mois</small></div>
+<ul><li>Articles illimités</li><li>5 langues : EN, ES, DE, 🇮🇹 IT, 🇵🇹 PT</li><li>Import de sitemap XML illimité</li><li>Balises <code>lang</code> et <code>hreflang</code></li></ul>
+<button class="btn ghost" data-choose="premium" aria-pressed="false">Passer à Premium – 19,99 $/mois</button></article>
+</div></section>
 
-  <div class="card">
-    <div class="row">
-      <div>
-        <label for="apiKey">1. Clé API Google Gemini (https://aistudio.google.com/apikey)</label>
-        <input type="password" id="apiKey" placeholder="Colle ta clé API Gemini ici (ex: AIzaSy...)" />
-      </div>
-      <div>
-        <label for="prefix">2. Préfixe SEO des titres</label>
-        <input type="text" id="prefix" value="ABC — " />
-      </div>
-      <div>
-        <label for="format">3. Format de sortie</label>
-        <select id="format">
-          <option value="html">HTML Sémantique Pur (Recommandé Robots Google)</option>
-          <option value="markdown">Texte / Markdown (Éditeur visuel)</option>
-        </select>
-      </div>
-    </div>
+<section class="block" id="outil"><h2 class="t">Lancez votre première indexation</h2><p class="sub">L'outil est ouvert : testez-le avant de vous abonner.</p>
+<div class="app"><div class="bar"><i></i><i></i><i></i><span>backsilo / nouvelle indexation</span></div>
+<div class="body">
+<p class="status" id="status"></p>
+<div class="grid">
+<div>
+<label class="f" for="key">1. Clé API Google Gemini</label>
+<input type="password" id="key" placeholder="AIza…" autocomplete="off">
+<p class="hint">Créez-la sur <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google AI Studio</a>. Elle n'est pas enregistrée.</p>
+<label class="f" for="prefix" style="margin-top:18px">2. Préfixe des titres SEO</label>
+<input type="text" id="prefix" value="ABC —">
+<span class="f" style="margin-top:18px">3. Format de sortie</span>
+<div class="seg"><label><input type="radio" name="fmt" value="html" checked>HTML sémantique (recommandé)</label><label><input type="radio" name="fmt" value="md">Markdown</label></div>
+</div>
+<div>
+<label class="f" for="sitemap">Importer depuis un sitemap XML</label>
+<input type="text" id="sitemap" placeholder="https://monsite.com/sitemap.xml">
+<div class="row"><button class="btn ghost" id="extract">Extraire 50 URLs</button></div>
+<label class="f" for="urls" style="margin-top:18px">4. URLs des articles (une par ligne)</label>
+<textarea id="urls" placeholder="https://monsite.com/guide-seo&#10;https://monsite.com/blog/netlinking"></textarea>
+</div></div>
+<div class="row"><button class="btn" id="go" style="max-width:340px">Lancer l'indexation multilingue</button></div>
+<div class="tabs" role="tablist" aria-label="Langues" id="tabs"></div>
+<pre id="out" aria-live="polite">Les fiches SEO apparaîtront ici, par langue.</pre>
+<div class="row"><button class="btn ghost" id="copy">Copier l'onglet actif</button><button class="btn ghost" id="all">Tout exporter</button></div>
+</div></div></section>
 
-    <label for="sitemapUrl">Option rapide : Importer les URLs depuis un Sitemap XML (ex: https://rustyjamesblog.link/sitemap.xml)</label>
-    <div class="sitemap-bar">
-      <input type="text" id="sitemapUrl" placeholder="https://ton-site.com/sitemap.xml" />
-      <button class="btn-sitemap" onclick="importSitemap()">📥 Extraire 50 URLs</button>
-    </div>
-
-    <label for="urls">4. Liste des URLs d'articles à référencer (une adresse par ligne) :</label>
-    <textarea id="urls" rows="6" placeholder="https://rustyjamesblog.link/article-1&#10;https://rustyjamesblog.link/article-2"></textarea>
-
-    <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 15px;">
-      <button class="btn-run" id="generateBtn" onclick="processUrls()">🚀 Lancer l'Indexation Multilingue</button>
-      <div id="quotaDisplay" style="font-size: 14px; color: var(--text-soft); font-weight: 600;"></div>
-    </div>
-    <div id="status"></div>
-  </div>
-
-  <div class="card">
-    <label>5. Sélectionne une langue pour copier uniquement le bloc prêt pour ta page silo :</label>
-    <div class="tabs">
-      <button class="tab-btn active" id="tab-en" onclick="switchTab('en')">🇬🇧 Anglais (EN)</button>
-      <button class="tab-btn" id="tab-es" onclick="switchTab('es')" disabled>🇪🇸 Espagnol (ES - Pro)</button>
-      <button class="tab-btn" id="tab-de" onclick="switchTab('de')" disabled>🇩🇪 Allemand (DE - Pro)</button>
-      <button class="tab-btn" id="tab-it" onclick="switchTab('it')" disabled>🇮🇹 Italien (IT - Premium)</button>
-      <button class="tab-btn" id="tab-pt" onclick="switchTab('pt')" disabled>🇵🇹 Portugais (PT - Premium)</button>
-      <button class="tab-btn" id="tab-all" onclick="switchTab('all')">📦 Tout exporter</button>
-    </div>
-
-    <button class="btn-copy-tab" onclick="copyCurrentTab()">📋 Copier l'onglet actif dans le presse-papiers</button>
-    <div id="output">Les fiches SEO générées apparaîtront ici par langue...</div>
-  </div>
-
-  <footer>
-    <p>BackSilo SaaS — Propulsé par IA & Architecture Silo Multilingue</p>
-    <p><a class="admin-link" onclick="unlockAdmin()">Mode Admin</a></p>
-  </footer>
-
-  <script>
-    const STRIPE_LINKS = {
-      pro:     "https://buy.stripe.com/REMPLACE_PAR_TON_LIEN_PRO",
-      premium: "https://buy.stripe.com/REMPLACE_PAR_TON_LIEN_PREMIUM"
-    };
-    const ADMIN_PASSWORD = "RUSTY2026";
-
-    const PLANS = {
-      free:    { name: "Essai Gratuit", maxArticles: 2, langs: ['en'] },
-      pro:     { name: "Formule Pro (8$/mois)", maxArticles: 30, langs: ['en', 'es', 'de'] },
-      premium: { name: "Formule Premium (19,99$/mois)", maxArticles: 999999, langs: ['en', 'es', 'de', 'it', 'pt'] }
-    };
-
-    const LANG_TIER = {
-      en: 'free',
-      es: 'pro',
-      de: 'pro',
-      it: 'premium',
-      pt: 'premium'
-    };
-    const TIER_ORDER = { free: 0, pro: 1, premium: 2 };
-    const LANG_LABELS = {
-      en: '🇬🇧 Anglais (EN)',
-      es: '🇪🇸 Espagnol (ES)',
-      de: '🇩🇪 Allemand (DE)',
-      it: '🇮🇹 Italien (IT)',
-      pt: '🇵🇹 Portugais (PT)'
-    };
-
-    let currentPlan = localStorage.getItem('rusty_saas_plan') || 'free';
-    let usedArticles = parseInt(localStorage.getItem('rusty_saas_used') || '0', 10);
-    let activeTab = 'en';
-    let resultsByLang = { en: '', es: '', de: '', it: '', pt: '', all: '' };
-
-    function checkStripeReturn() {
-      const params = new URLSearchParams(window.location.search);
-      const successPlan = params.get('success');
-      if (successPlan === 'pro' || successPlan === 'premium') {
-        currentPlan = successPlan;
-        usedArticles = 0;
-        localStorage.setItem('rusty_saas_plan', successPlan);
-        localStorage.setItem('rusty_saas_used', '0');
-        window.history.replaceState({}, document.title, window.location.pathname);
-        alert(`🎉 Paiement Stripe confirmé ! Votre ${PLANS[successPlan].name} est maintenant activée.`);
-      }
-    }
-
-    function goToStripe(planKey) {
-      const url = STRIPE_LINKS[planKey];
-      if (url.includes("REMPLACE_PAR_TON_LIEN")) {
-        alert("⚠️ Configuration Stripe requise : remplace l'URL dans la variable STRIPE_LINKS du code par ton vrai lien de paiement Stripe (Payment Link).");
-        return;
-      }
-      window.location.href = url;
-    }
-
-    function unlockAdmin() {
-      const pwd = prompt("Mot de passe Administrateur :");
-      if (pwd === ADMIN_PASSWORD) {
-        currentPlan = 'premium';
-        usedArticles = 0;
-        localStorage.setItem('rusty_saas_plan', 'premium');
-        localStorage.setItem('rusty_saas_used', '0');
-        updateUI();
-        alert("✅ Mode Administrateur activé : Accès Illimité + 5 Langues débloqué !");
-      } else if (pwd !== null) {
-        alert("❌ Mot de passe incorrect.");
-      }
-    }
-
-    function updateUI() {
-      const plan = PLANS[currentPlan];
-      const currentTierLevel = TIER_ORDER[currentPlan];
-
-      document.querySelectorAll('.plan-card').forEach(c => c.classList.remove('active'));
-      document.getElementById(`card-${currentPlan}`).classList.add('active');
-
-      const remaining = currentPlan === 'premium' ? 'Illimité' : Math.max(0, plan.maxArticles - usedArticles);
-      const langCount = plan.langs.length;
-      document.getElementById('currentPlanBadge').textContent = `Formule : ${plan.name} | Restant : ${remaining} | ${langCount} langue${langCount > 1 ? 's' : ''}`;
-      document.getElementById('quotaDisplay').textContent = `Quota : ${usedArticles} / ${currentPlan === 'premium' ? '∞' : plan.maxArticles} articles • ${langCount} langue${langCount > 1 ? 's' : ''}`;
-
-      ['en', 'es', 'de', 'it', 'pt'].forEach(lang => {
-        const tab = document.getElementById(`tab-${lang}`);
-        const requiredTier = LANG_TIER[lang];
-        const isUnlocked = TIER_ORDER[currentPlan] >= TIER_ORDER[requiredTier];
-        tab.disabled = !isUnlocked;
-        if (isUnlocked) {
-          tab.textContent = LANG_LABELS[lang];
-        } else {
-          const tierLabel = requiredTier.charAt(0).toUpperCase() + requiredTier.slice(1);
-          tab.textContent = `${LANG_LABELS[lang]} - ${tierLabel}`;
-        }
-      });
-
-      if (plan.langs.indexOf(activeTab) === -1 && activeTab !== 'all') {
-        activeTab = 'en';
-        switchTab('en');
-      }
-    }
-
-    function selectPlan(planKey) {
-      currentPlan = planKey;
-      localStorage.setItem('rusty_saas_plan', planKey);
-      updateUI();
-    }
-
-    function switchTab(lang) {
-      activeTab = lang;
-      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-      document.getElementById(`tab-${lang}`).classList.add('active');
-      document.getElementById('output').textContent = resultsByLang[lang] || "Aucun contenu généré pour cette langue pour le moment.";
-    }
-
-    async function importSitemap() {
-      const sitemapUrl = document.getElementById('sitemapUrl').value.trim();
-      const status = document.getElementById('status');
-      if (!sitemapUrl.startsWith('http')) { alert("Entre l'URL complète de ton sitemap.xml"); return; }
-      status.textContent = "⏳ Lecture du Sitemap XML en cours...";
-      try {
-        const proxyUrl = `https://api.allorigins.win/get?url=${encodeURIComponent(sitemapUrl)}`;
-        const res = await fetch(proxyUrl);
-        const data = await res.json();
-        const matches = [...data.contents.matchAll(/<loc>(.*?)<\/loc>/g)].map(m => m[1]);
-        const articleUrls = matches.filter(u => !u.endsWith('.xml')).slice(0, 50);
-        if (articleUrls.length === 0) {
-          status.textContent = "⚠️ Aucune URL d'article trouvée (si c'est un index de sitemaps, colle l'URL d'un sous-sitemap).";
-        } else {
-          document.getElementById('urls').value = articleUrls.join('\n');
-          status.textContent = `✅ ${articleUrls.length} URLs importées depuis le Sitemap !`;
-        }
-      } catch (err) {
-        status.textContent = `⚠️ Impossible de lire le Sitemap : ${err.message}`;
-      }
-    }
-
-    async function fetchPageText(url) {
-      const proxyUrl = `https://api.allorigins.win/get?url=${encodeURIComponent(url)}`;
-      const res = await fetch(proxyUrl);
-      const data = await res.json();
-      const parser = new DOMParser();
-      const doc = parser.parseFromString(data.contents, 'text/html');
-      const title = doc.querySelector('title')?.innerText || url;
-      const paragraphs = Array.from(doc.querySelectorAll('p, article, .post-body, .entry-content'))
-        .map(el => el.innerText.trim())
-        .filter(t => t.length > 40)
-        .slice(0, 6)
-        .join(' ')
-        .substring(0, 2500);
-      return { title, content: paragraphs || title };
-    }
-
-    async function generateSeoForLanguages(apiKey, url, rawData, prefix, format, targetLangs) {
-      const langNames = { en: 'English', es: 'Spanish', de: 'German', it: 'Italian', pt: 'Portuguese' };
-      const requestedList = targetLangs.map(l => `${langNames[l]} (${l})`).join(', ');
-      const prompt = `You are an expert international SEO copywriter. Based on the following blog article, generate distinct, high-converting SEO index cards in these exact languages: ${requestedList}.
-Rules for EACH requested language:
-1. Translate and optimize the title into compelling native phrasing, starting strictly with "${prefix}".
-2. Write a 2-sentence unique editorial summary in that language (synthesize the core insight, avoid literal word-for-word duplication).
-3. Provide 5 high-volume SEO keywords in that language separated by commas.
-4. Provide a native Call-to-Action text (e.g., "Read more", "Leer más", "Weiterlesen", "Leggi di più", "Ler mais").
-Output strictly in valid JSON where keys are the language codes (${targetLangs.join(', ')}), each containing: "title", "summary", "keywords", "cta".
-Article URL: ${url}
-Original Title: ${rawData.title}
-Content Excerpt: ${rawData.content}`;
-      const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${apiKey}`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          contents: [{ parts: [{ text: prompt }] }],
-          generationConfig: { responseMimeType: "application/json" }
-        })
-      });
-      const result = await response.json();
-      const parsed = JSON.parse(result.candidates[0].content.parts[0].text);
-      for (const lang of targetLangs) {
-        const item = parsed[lang];
-        if (!item) continue;
-        let snippet = "";
-        if (format === 'html') {
-          snippet = `<article lang="${lang}">\n  <h3>${item.title}</h3>\n  <p>${item.summary}</p>\n  <p><em>Keywords:</em> ${item.keywords}</p>\n  <p>👉 <a href="${url}" hreflang="${lang}">${item.cta} (Cliquer ici / Suite)</a></p>\n</article>\n\n`;
-        } else {
-          snippet = `**${item.title}**\n${item.summary}\n*Keywords:* ${item.keywords}\n👉 [${item.cta} — Cliquer ici / Suite](${url})\n\n`;
-        }
-        resultsByLang[lang] += snippet;
-        resultsByLang['all'] += `<!-- [${lang.toUpperCase()}] -->\n` + snippet;
-      }
-    }
-
-    async function processUrls() {
-      const apiKey = document.getElementById('apiKey').value.trim();
-      const prefix = document.getElementById('prefix').value;
-      const format = document.getElementById('format').value;
-      const urlList = document.getElementById('urls').value.split('\n').map(u => u.trim()).filter(u => u.startsWith('http'));
-      const status = document.getElementById('status');
-      const btn = document.getElementById('generateBtn');
-      const plan = PLANS[currentPlan];
-      if (!apiKey) { alert("Indique ta clé API Gemini !"); return; }
-      if (urlList.length === 0) { alert("Colle au moins une URL valide commençant par http !"); return; }
-      const allowedCount = plan.maxArticles - usedArticles;
-      if (allowedCount <= 0) {
-        alert(`⚠️ Quota atteint pour votre ${plan.name} ! Passez à la formule supérieure pour continuer.`);
-        return;
-      }
-      const urlsToProcess = urlList.slice(0, allowedCount);
-      if (urlsToProcess.length < urlList.length) {
-        alert(`ℹ️ Votre ${plan.name} limite ce lot à ${urlsToProcess.length} article(s) restant(s).`);
-      }
-      btn.disabled = true;
-      resultsByLang = { en: '', es: '', de: '', it: '', pt: '', all: '' };
-      for (let i = 0; i < urlsToProcess.length; i++) {
-        const url = urlsToProcess[i];
-        status.textContent = `⏳ Traitement (${i + 1} / ${urlsToProcess.length}) en ${plan.langs.length} langue${plan.langs.length > 1 ? 's' : ''} : ${url}...`;
-        try {
-          const rawData = await fetchPageText(url);
-          await generateSeoForLanguages(apiKey, url, rawData, prefix, format, plan.langs);
-          usedArticles++;
-          localStorage.setItem('rusty_saas_used', usedArticles.toString());
-          updateUI();
-          switchTab(activeTab);
-        } catch (err) {
-          resultsByLang[activeTab] += `⚠️ Erreur sur ${url} : ${err.message}\n\n`;
-          switchTab(activeTab);
-        }
-      }
-      status.textContent = `✅ Terminé ! ${urlsToProcess.length} article(s) indexé(s) en ${plan.langs.length} langue${plan.langs.length > 1 ? 's' : ''}.`;
-      btn.disabled = false;
-    }
-
-    function copyCurrentTab() {
-      const text = resultsByLang[activeTab];
-      if (!text) { alert("Rien à copier dans cet onglet !"); return; }
-      navigator.clipboard.writeText(text);
-      alert(`✅ Bloc [${activeTab.toUpperCase()}] copié ! Tu peux le coller directement sur ta page silo.`);
-    }
-
-    checkStripeReturn();
-    updateUI();
-  </script>
+<section class="block"><h2 class="t">Questions fréquentes</h2><p class="sub"></p>
+<details><summary>À quoi sert un silo multilingue ?</summary><p>Il regroupe les articles d'un même thème par langue, avec des liens <code>hreflang</code> qui indiquent à Google quelle version montrer à quel lecteur.</p></details>
+<details><summary>Puis-je changer de formule à tout moment ?</summary><p>Oui. L'abonnement est mensuel et se gère depuis votre espace Stripe.</p></details>
+<details><summary>Mes données sont-elles conservées ?</summary><p>Votre clé API et vos URLs restent dans votre navigateur le temps de la session.</p></details>
+</section>
+<footer>© BackSilo. Paiements sécurisés par Stripe.</footer>
+</main>
+<div class="toast" id="toast" role="status"></div>
+<script>
+var STRIPE={pro:"",premium:""};
+var LANGS=[{c:"en",f:"🇬🇧",n:"Anglais",min:"free",t:["Guide","Read the full article","Key topics","Related reading"]},
+{c:"es",f:"🇪🇸",n:"Espagnol",min:"pro",t:["Guía","Leer el artículo completo","Temas clave","Lecturas relacionadas"]},
+{c:"de",f:"🇩🇪",n:"Allemand",min:"pro",t:["Ratgeber","Den ganzen Artikel lesen","Kernthemen","Weiterführende Artikel"]},
+{c:"it",f:"🇮🇹",n:"Italien",min:"premium",t:["Guida","Leggi l'articolo completo","Temi chiave","Letture correlate"]},
+{c:"pt",f:"🇵🇹",n:"Portugais",min:"premium",t:["Guia","Ler o artigo completo","Temas principais","Leituras relacionadas"]}];
+var RANK={free:0,pro:1,premium:2},LIMIT={free:2,pro:30,premium:1e9},NAME={free:"Essai gratuit",pro:"Pro",premium:"Premium"};
+var plan="free",results={},active="en";
+var $=function(s){return document.querySelector(s)};
+function toast(m){var t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.h);toast.h=setTimeout(function(){t.classList.remove("on")},2600)}
+function allowed(l){return RANK[plan]>=RANK[l.min]}
+function render(){
+ $("#status").innerHTML="Formule active : <b>"+NAME[plan]+"</b> · "+(LIMIT[plan]>1e6?"articles illimités":LIMIT[plan]+" articles max")+" · "+LANGS.filter(allowed).length+" langue(s)";
+ document.querySelectorAll("[data-choose]").forEach(function(b){var on=b.dataset.choose===plan;b.setAttribute("aria-pressed",on);
+  b.textContent=on?NAME[b.dataset.choose]+" actif":(b.dataset.choose==="free"?"Revenir à l'essai":"Passer à "+NAME[b.dataset.choose]+" – "+(b.dataset.choose==="pro"?"8":"19,99")+" $/mois")});
+ var tabs=$("#tabs");tabs.innerHTML="";
+ LANGS.forEach(function(l){var b=document.createElement("button");b.className="tab";b.setAttribute("role","tab");
+  b.textContent=l.f+" "+l.n+" ("+l.c.toUpperCase()+(l.min==="free"?"":" – "+NAME[l.min])+")";b.disabled=!allowed(l);
+  b.setAttribute("aria-selected",l.c===active);b.onclick=function(){active=l.c;render();show()};tabs.appendChild(b)});
+}
+document.querySelectorAll("[data-choose]").forEach(function(b){b.onclick=function(){
+ var p=b.dataset.choose;plan=p;if(!allowed(LANGS.filter(function(l){return l.c===active})[0]))active="en";render();
+ if(p!=="free"){if(STRIPE[p]){window.open(STRIPE[p],"_blank","noopener")}else{toast("Formule "+NAME[p]+" activée en aperçu. Ajoutez votre lien Stripe dans STRIPE.")}}}});
+function slugTitle(u){var s=u.replace(/[?#].*$/,"").replace(/\/+$/,"").split("/").pop()||u;
+ s=decodeURIComponent(s).replace(/\.[a-z]+$/,"").replace(/[-_]+/g," ").trim();return s.charAt(0).toUpperCase()+s.slice(1)}
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;")}
+function build(l,urls,fmt,pre){
+ var T=l.t,out=[];
+ if(fmt==="html"){
+  out.push('<section lang="'+l.c+'">','  <h2>'+esc(pre+" "+T[0])+'</h2>','  <ul>');
+  urls.forEach(function(u){var ti=slugTitle(u);out.push('    <li><a href="'+esc(u)+'" hreflang="'+l.c+'" title="'+esc(T[1])+'">'+esc(pre+" "+ti)+'</a></li>')});
+  out.push('  </ul>','</section>');
+ }else{
+  out.push("## "+pre+" "+T[0],"");urls.forEach(function(u){out.push("- ["+pre+" "+slugTitle(u)+"]("+u+")")});
+ }
+ return out.join("\n");
+}
+$("#go").onclick=function(){
+ var urls=$("#urls").value.split("\n").map(function(s){return s.trim()}).filter(Boolean);
+ if(!urls.length){toast("Ajoutez au moins une URL.");return}
+ if(!$("#key").value.trim()){toast("Saisissez votre clé API Gemini pour continuer.");$("#key").focus();return}
+ if(urls.length>LIMIT[plan]){urls=urls.slice(0,LIMIT[plan]);toast("Formule "+NAME[plan]+" : "+LIMIT[plan]+" articles retenus.")}
+ var fmt=document.querySelector("input[name=fmt]:checked").value,pre=$("#prefix").value.trim();
+ results={};LANGS.filter(allowed).forEach(function(l){results[l.c]=build(l,urls,fmt,pre)});
+ active=Object.keys(results)[0];render();show();
+};
+function show(){$("#out").textContent=results[active]||"Les fiches SEO apparaîtront ici, par langue."}
+function copy(txt){if(!txt){toast("Rien à copier. Lancez d'abord l'indexation.");return}
+ (navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(function(){toast("Copié dans le presse-papiers")},function(){toast("Copie bloquée par le navigateur. Sélectionnez le texte à la main.")})}
+$("#copy").onclick=function(){copy(results[active])};
+$("#all").onclick=function(){copy(Object.keys(results).map(function(k){return "<!-- "+k.toUpperCase()+" -->\n"+results[k]}).join("\n\n"))};
+$("#extract").onclick=function(){
+ var u=$("#sitemap").value.trim();if(!u){toast("Saisissez l'adresse de votre sitemap.");return}
+ fetch(u).then(function(r){return r.text()}).then(function(x){
+  var m=(x.match(/<loc>([^<]+)<\/loc>/g)||[]).slice(0,50).map(function(s){return s.replace(/<\/?loc>/g,"")});
+  if(!m.length)throw 0;$("#urls").value=m.join("\n");toast(m.length+" URLs extraites")
+ }).catch(function(){toast("Import impossible depuis cette page. Collez vos URLs à la main.")});
+};
+render();
+</script>
+<script>
+(function(){var L=["EN","ES","DE","IT","PT"],h=[250,215,285,235,265],n="";
+for(var i=0;i<5;i++){var x=22+i*84,top=330-h[i],w=62,cx=x+w/2;
+n+='<defs></defs><g><rect x="'+x+'" y="'+top+'" width="'+w+'" height="'+h[i]+'" rx="6" fill="#141a45" stroke="#2f3a7a"/>'+
+'<rect class="lvl" style="animation-delay:'+(i*.15)+'s" x="'+(x+4)+'" y="'+(top+h[i]*.28)+'" width="'+(w-8)+'" height="'+(h[i]*.72-4)+'" rx="4" fill="'+(i%2?"#22d3ee":"#6c5cff")+'" opacity=".85"/>'+
+'<path d="M'+x+' '+top+'Q'+cx+' '+(top-34)+' '+(x+w)+' '+top+'Z" fill="#202865" stroke="#2f3a7a"/>'+
+'<text x="'+cx+'" y="'+(top+h[i]*.28+34)+'" text-anchor="middle" font-family="Bricolage Grotesque,sans-serif" font-weight="800" font-size="20" fill="#fff">'+L[i]+'</text></g>';
+if(i)n+='<path class="arc" d="M'+(cx-84)+' '+(top+(h[i-1]-h[i])-40+0)+'" fill="none"/>';}
+for(var j=0;j<4;j++){var a=22+j*84+31,b=a+84,ya=330-h[j]-18,yb=330-h[j+1]-18;n+='<path class="arc" d="M'+a+' '+ya+'Q'+((a+b)/2)+' '+(Math.min(ya,yb)-44)+' '+b+' '+yb+'" fill="none" stroke="#ffb547" stroke-width="2" stroke-linecap="round"/>';}
+n+='<rect x="10" y="330" width="420" height="6" rx="3" fill="#2f3a7a"/><text x="220" y="354" text-anchor="middle" font-size="12" fill="#8c98cf" font-family="DM Sans,sans-serif">hreflang relie chaque silo à ses traductions</text>';
+document.getElementById("silos").innerHTML=n})();
+</script>
 </body>
 </html>

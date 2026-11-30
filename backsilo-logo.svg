@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 270 84" width="270" height="84" role="img" aria-label="BackSilo">
+<rect width="270" height="84" rx="16" fill="#0a0f2c"/>
+<g transform="translate(10,10)">
+<circle cx="32" cy="32" r="30.5" fill="#141a45" stroke="#3a4590" stroke-width="1.5"/>
+<rect x="12" y="30" width="7" height="20" rx="3.5" fill="#fff"/>
+<rect x="21" y="22" width="7" height="28" rx="3.5" fill="#fff"/>
+<rect x="29.5" y="12" width="7" height="38" rx="3.5" fill="#ff4d5e"/>
+<rect x="38" y="24" width="7" height="26" rx="3.5" fill="#fff"/>
+<rect x="47" y="31" width="7" height="19" rx="3.5" fill="#fff"/>
+</g>
+<text x="88" y="54" font-family="Bricolage Grotesque, DM Sans, Arial, sans-serif" font-size="36" letter-spacing="-1.2" fill="#fff"><tspan font-weight="500">Back</tspan><tspan font-weight="800">Sil</tspan><tspan font-weight="800" fill="#ff4d5e">o</tspan></text>
+</svg>
